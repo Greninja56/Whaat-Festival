@@ -55,7 +55,7 @@ bg_color = Color(0, 0.7176471, 0.8745098, 1)
 bg_color = Color(0.06373504, 0.48548496, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1u8w0"]
-bg_color = Color(0.9321602, 0.27132592, 0.17650697, 1)
+bg_color = Color(4.3317677e-06, 0.58965987, 0.795524, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_51irs"]
 bg_color = Color(0.52156866, 0.6745098, 0.24313726, 1)
@@ -293,10 +293,12 @@ autostart = true
 [node name="CloakedSpawn" type="AudioStreamPlayer2D" parent="." unique_id=336997994]
 unique_name_in_owner = true
 stream = ExtResource("8_5vw27")
+volume_db = 10.0
 
 [node name="EnemyDies" type="AudioStreamPlayer2D" parent="." unique_id=2083615935]
 unique_name_in_owner = true
 stream = ExtResource("9_kek77")
+volume_db = -10.0
 max_polyphony = 10
 
 [node name="OxygenAlarm" type="AudioStreamPlayer2D" parent="." unique_id=563286719]

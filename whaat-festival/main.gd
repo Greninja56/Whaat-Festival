@@ -32,7 +32,7 @@ const NAME_LENGTH := 3
 @export var shield_ramp_time := 300.0
 @export_range(0.0, 1.0) var shield_chance_start := 0.15
 @export_range(0.0, 1.0) var shield_chance_max := 0.6
-@export var shield_hp := 3.0
+@export var shield_hp := 6.0
 
 @export_group("Player")
 @export var max_lives := 50

@@ -30,8 +30,8 @@ signal status_changed(text: String)
 var ammo_types: Array[Dictionary] = [
 	{"name": "Standard", "damage": 1, "shield_damage": 0.1, "mag": 40, "fire_rate": 8.0,
 	 "reload": 1.2, "speed": 600.0, "color": Color(1.0, 0.9, 0.3), "scale": 1.0, "flash_size": 10.0, "flash_time": 0.05},
-	{"name": "Heavy", "damage": 3, "shield_damage": 3.0, "mag": 9, "fire_rate": 2.0,
-	 "reload": 2.0, "speed": 450.0, "color": Color(1.0, 0.4, 0.2), "scale": 3.0, "flash_size": 22.0, "flash_time": 0.1},
+	{"name": "Electric", "damage": 0.3, "shield_damage": 3.0, "mag": 6, "fire_rate": 2.0,
+	 "reload": 2.5, "speed": 450.0, "color": Color(0.337, 0.621, 1.0, 1.0), "scale": 3.0, "flash_size": 22.0, "flash_time": 0.1},
 ]
 
 var ui_open := false

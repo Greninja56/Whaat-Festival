@@ -12,6 +12,7 @@ enum State { LAUNCH, ACTIVE, RETURN }
 @export var fire_rate := 1.5
 @export var bullet_speed := 400.0
 @export var damage := 0.4
+@export var bullet_color := Color(1.0, 0.2, 0.2)
 @export var aim_at_enemies := true
 
 @export_group("Muzzle Flash")
@@ -81,6 +82,7 @@ func _shoot() -> void:
 	var bullet := bullet_scene.instantiate() as Bullet
 	bullet.velocity = aim_dir * bullet_speed
 	bullet.damage = damage
+	bullet.modulate = bullet_color
 	get_tree().current_scene.add_child(bullet)
 	bullet.global_position = muzzle.global_position
 	bullet.global_rotation = muzzle.global_rotation
