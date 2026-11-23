@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://rhip1hcrfgln"
-path="res://.godot/imported/MainMenu.wav-ab333144d3acd162b8b9b746274173ad.sample"
+path="res://.godot/imported/MainMenu.wav-caaae8c4a5f383dfa3072b03b8148d35.sample"
 
 [deps]
 
-source_file="res://MainMenu.wav"
-dest_files=["res://.godot/imported/MainMenu.wav-ab333144d3acd162b8b9b746274173ad.sample"]
+source_file="res://All Sounds/MainMenu.wav"
+dest_files=["res://.godot/imported/MainMenu.wav-caaae8c4a5f383dfa3072b03b8148d35.sample"]
 
 [params]
 

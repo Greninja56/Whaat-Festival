@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://botm6chowbsyg"
+path="res://.godot/imported/SonarShot.ogg-f15390a3b846c9ecaf6e7a9d92f13a3b.oggvorbisstr"
+
+[deps]
+
+source_file="res://All Sounds/SonarShot.ogg"
+dest_files=["res://.godot/imported/SonarShot.ogg-f15390a3b846c9ecaf6e7a9d92f13a3b.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

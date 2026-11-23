@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://dcu0glh4tb6nb"
-path="res://.godot/imported/OverheatAlarm.wav-f61eaaf02642db32578d1bed32c31884.sample"
+path="res://.godot/imported/OverheatAlarm.wav-bd4bd5e02ffd49bd7f87b17b8b6bddb8.sample"
 
 [deps]
 
-source_file="res://OverheatAlarm.wav"
-dest_files=["res://.godot/imported/OverheatAlarm.wav-f61eaaf02642db32578d1bed32c31884.sample"]
+source_file="res://All Sounds/OverheatAlarm.wav"
+dest_files=["res://.godot/imported/OverheatAlarm.wav-bd4bd5e02ffd49bd7f87b17b8b6bddb8.sample"]
 
 [params]
 

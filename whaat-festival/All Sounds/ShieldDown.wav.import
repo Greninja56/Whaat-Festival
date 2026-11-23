@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://dk6c0gcil2dpx"
-path="res://.godot/imported/ShieldDown.wav-70de5581ccc01060c9622c03c8de85fe.sample"
+path="res://.godot/imported/ShieldDown.wav-f032192537ebb08c8f501fad18e695a1.sample"
 
 [deps]
 
-source_file="res://ShieldDown.wav"
-dest_files=["res://.godot/imported/ShieldDown.wav-70de5581ccc01060c9622c03c8de85fe.sample"]
+source_file="res://All Sounds/ShieldDown.wav"
+dest_files=["res://.godot/imported/ShieldDown.wav-f032192537ebb08c8f501fad18e695a1.sample"]
 
 [params]
 
@@ -18,7 +18,7 @@ force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=false
 edit/normalize=false
-edit/loop_mode=0
+edit/loop_mode=2
 edit/loop_begin=0
 edit/loop_end=-1
 compress/mode=2

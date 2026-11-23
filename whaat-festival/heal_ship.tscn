@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dpvve3l3mp6gd" path="res://heal_ship.gd" id="1_nti3q"]
 [ext_resource type="Texture2D" uid="uid://ddreheq710oom" path="res://heal_ship.png" id="2_vuvdk"]
-[ext_resource type="AudioStream" uid="uid://d02u5kbsqnmxr" path="res://HealShipSpawn.wav" id="3_vuvdk"]
+[ext_resource type="AudioStream" uid="uid://d02u5kbsqnmxr" path="res://All Sounds/HealShipSpawn.wav" id="3_vuvdk"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vpvrv"]
 radius = 5.0
@@ -11,7 +11,6 @@ radius = 5.0
 position = Vector2(0, 8)
 scale = Vector2(0.3, 0.3)
 script = ExtResource("1_nti3q")
-heal_amount = 5
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1400828423]
 position = Vector2(10, 6.666666)
@@ -25,5 +24,5 @@ shape = SubResource("CircleShape2D_vpvrv")
 [node name="Flying" type="AudioStreamPlayer2D" parent="." unique_id=1045212817]
 unique_name_in_owner = true
 stream = ExtResource("3_vuvdk")
-volume_db = -6.804
+volume_db = -10.0
 autoplay = true

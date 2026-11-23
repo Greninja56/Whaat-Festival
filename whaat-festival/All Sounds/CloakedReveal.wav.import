@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://byy8sntlqmpw2"
-path="res://.godot/imported/CloakedReveal.wav-04f9ad37a0742fecc74b7678e3e6b51a.sample"
+path="res://.godot/imported/CloakedReveal.wav-115208eee2924ba23592e3701813055a.sample"
 
 [deps]
 
-source_file="res://CloakedReveal.wav"
-dest_files=["res://.godot/imported/CloakedReveal.wav-04f9ad37a0742fecc74b7678e3e6b51a.sample"]
+source_file="res://All Sounds/CloakedReveal.wav"
+dest_files=["res://.godot/imported/CloakedReveal.wav-115208eee2924ba23592e3701813055a.sample"]
 
 [params]
 

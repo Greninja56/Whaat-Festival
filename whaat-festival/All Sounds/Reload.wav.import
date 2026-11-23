@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://dxg1g0bl5qqt3"
-path="res://.godot/imported/GameOver.wav-5aed457198ffb558887e55eec1eb3966.sample"
+uid="uid://b81twqau5u1al"
+path="res://.godot/imported/Reload.wav-66e73a5ea2c5e999cb70871250aeffa9.sample"
 
 [deps]
 
-source_file="res://GameOver.wav"
-dest_files=["res://.godot/imported/GameOver.wav-5aed457198ffb558887e55eec1eb3966.sample"]
+source_file="res://All Sounds/Reload.wav"
+dest_files=["res://.godot/imported/Reload.wav-66e73a5ea2c5e999cb70871250aeffa9.sample"]
 
 [params]
 

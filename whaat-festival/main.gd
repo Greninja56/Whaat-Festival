@@ -14,7 +14,7 @@ const NAME_LENGTH := 3
 
 @export_group("Spawning")
 @export_range(0.0, 1.0) var heavy_chance := 0.3
-@export_range(0.0, 1.0) var cloaked_chance := 0.2
+@export_range(0.0, 1.0) var cloaked_chance := 0.15
 @export var spawn_start := 8.0
 @export var spawn_min := 0.8
 @export var spawn_ramp := 0.01
@@ -65,7 +65,7 @@ const NAME_LENGTH := 3
 @export var tint_cycle_time := 1.2
 @export var tint_max_alpha := 0.3
 @export var tint_edge_min := 0.015
-@export var tint_edge_max := 0.025
+@export var tint_edge_max := 0.050
 @export var tint_pulse := true
 
 @export_group("Game Over")
@@ -236,6 +236,7 @@ func _process_problem_inputs() -> void:
 		power_sound.play()
 	if Input.is_action_just_pressed("fix_power") and power_active:
 		_set_power_failure(false)
+		power_sound.stop()
 		_fixed()
 
 	if Input.is_action_just_pressed("shield_failure"):
@@ -243,6 +244,7 @@ func _process_problem_inputs() -> void:
 		shield_sound.play()
 	if Input.is_action_just_pressed("fix_shield") and shield_active:
 		shield_active = false
+		shield_sound.stop()
 		_fixed()
 
 	if Input.is_action_just_pressed("hangar_failure"):
@@ -250,6 +252,7 @@ func _process_problem_inputs() -> void:
 		hangar_sound.play()
 	if Input.is_action_just_pressed("fix_hangar") and hangar_disabled:
 		_set_hangar_failure(false)
+		hangar_sound.stop()
 		_fixed()
 
 func _fixed() -> void:
@@ -458,6 +461,9 @@ func _end_game() -> void:
 	hangar_disabled = false
 	oxygen_sound.stop()
 	overheat_sound.stop()
+	power_sound.stop()
+	hangar_sound.stop()
+	shield_sound.stop()
 	music.stop()
 	game_over_sound.play()
 	spawn_timer.stop()

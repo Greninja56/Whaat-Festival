@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://cqxr73t4ot43n"
-path="res://.godot/imported/PowerDown.wav-8b954982dd2ed6bae059a5908cfedc2b.sample"
+uid="uid://d0w3jhec0f3oo"
+path="res://.godot/imported/EmptyGun.wav-128ccac06a2686867fdce10e5f306a1b.sample"
 
 [deps]
 
-source_file="res://PowerDown.wav"
-dest_files=["res://.godot/imported/PowerDown.wav-8b954982dd2ed6bae059a5908cfedc2b.sample"]
+source_file="res://All Sounds/EmptyGun.wav"
+dest_files=["res://.godot/imported/EmptyGun.wav-128ccac06a2686867fdce10e5f306a1b.sample"]
 
 [params]
 

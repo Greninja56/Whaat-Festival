@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://bhuuvskiyo101"
-path="res://.godot/imported/OxygenAlarm.wav-e68349405dd5f48a2cdcf6fd552866b7.sample"
+path="res://.godot/imported/OxygenAlarm.wav-f17838066474825ee915d38236e80cef.sample"
 
 [deps]
 
-source_file="res://OxygenAlarm.wav"
-dest_files=["res://.godot/imported/OxygenAlarm.wav-e68349405dd5f48a2cdcf6fd552866b7.sample"]
+source_file="res://All Sounds/OxygenAlarm.wav"
+dest_files=["res://.godot/imported/OxygenAlarm.wav-f17838066474825ee915d38236e80cef.sample"]
 
 [params]
 

@@ -8,21 +8,21 @@
 [ext_resource type="PackedScene" uid="uid://cjv8xoatkenqc" path="res://mini_ship.tscn" id="5_272bh"]
 [ext_resource type="PackedScene" uid="uid://bwlgqxi2khyct" path="res://heal_ship.tscn" id="6_5vw27"]
 [ext_resource type="Texture2D" uid="uid://nlb24y44bf01" path="res://background_image.png" id="7_cegan"]
-[ext_resource type="AudioStream" uid="uid://dq8yq7gdgfrnu" path="res://CloakedSpawn.wav" id="8_5vw27"]
+[ext_resource type="AudioStream" uid="uid://dq8yq7gdgfrnu" path="res://All Sounds/CloakedSpawn.wav" id="8_5vw27"]
 [ext_resource type="Script" uid="uid://d1y3ki2pf3byc" path="res://stars.gd" id="8_d13ii"]
 [ext_resource type="Texture2D" uid="uid://c1ph0maqo12nd" path="res://ThomasShipBiggerEven.png" id="9_1u8w0"]
-[ext_resource type="AudioStream" uid="uid://bb5bqdafnw2g2" path="res://EnemyExplode.wav" id="9_kek77"]
-[ext_resource type="AudioStream" uid="uid://bhuuvskiyo101" path="res://OxygenAlarm.wav" id="10_4c57u"]
-[ext_resource type="AudioStream" uid="uid://dcu0glh4tb6nb" path="res://OverheatAlarm.wav" id="11_efxa6"]
+[ext_resource type="AudioStream" uid="uid://bb5bqdafnw2g2" path="res://All Sounds/EnemyExplode.wav" id="9_kek77"]
+[ext_resource type="AudioStream" uid="uid://bhuuvskiyo101" path="res://All Sounds/OxygenAlarm.wav" id="10_4c57u"]
+[ext_resource type="AudioStream" uid="uid://dcu0glh4tb6nb" path="res://All Sounds/OverheatAlarm.wav" id="11_efxa6"]
 [ext_resource type="Texture2D" uid="uid://ddaevaptyat1m" path="res://mini_ship.png" id="12_a6jrf"]
-[ext_resource type="AudioStream" uid="uid://cqxr73t4ot43n" path="res://PowerDown.wav" id="12_dg77c"]
-[ext_resource type="AudioStream" uid="uid://dk6c0gcil2dpx" path="res://ShieldDown.wav" id="13_ycdy4"]
-[ext_resource type="AudioStream" uid="uid://brpx3d01d6gct" path="res://HangarClosed.wav" id="14_w48qg"]
-[ext_resource type="AudioStream" uid="uid://dxg1g0bl5qqt3" path="res://GameOver.wav" id="15_vivmo"]
-[ext_resource type="AudioStream" uid="uid://b7ltr1m6rntyd" path="res://Heal.wav" id="16_2cqfq"]
-[ext_resource type="AudioStream" uid="uid://b0wk1lmf6it2n" path="res://PlayerDamage.mp3" id="17_yaehf"]
-[ext_resource type="AudioStream" uid="uid://i6t51dtbggn0" path="res://Fixed.wav" id="18_074og"]
-[ext_resource type="AudioStream" uid="uid://1qe0dwb7rdj" path="res://BackgroundGame.mp3" id="20_82xsv"]
+[ext_resource type="AudioStream" uid="uid://cqxr73t4ot43n" path="res://All Sounds/PowerDown.wav" id="12_dg77c"]
+[ext_resource type="AudioStream" uid="uid://dk6c0gcil2dpx" path="res://All Sounds/ShieldDown.wav" id="13_ycdy4"]
+[ext_resource type="AudioStream" uid="uid://brpx3d01d6gct" path="res://All Sounds/HangarClosed.wav" id="14_w48qg"]
+[ext_resource type="AudioStream" uid="uid://dxg1g0bl5qqt3" path="res://All Sounds/GameOver.wav" id="15_vivmo"]
+[ext_resource type="AudioStream" uid="uid://b7ltr1m6rntyd" path="res://All Sounds/Heal.wav" id="16_2cqfq"]
+[ext_resource type="AudioStream" uid="uid://b0wk1lmf6it2n" path="res://All Sounds/PlayerDamage.mp3" id="17_yaehf"]
+[ext_resource type="AudioStream" uid="uid://i6t51dtbggn0" path="res://All Sounds/Fixed.wav" id="18_074og"]
+[ext_resource type="AudioStream" uid="uid://1qe0dwb7rdj" path="res://All Sounds/BackgroundGame.mp3" id="20_82xsv"]
 [ext_resource type="Shader" uid="uid://cfgpfrgudm2w1" path="res://main.gdshader" id="21_getpj"]
 [ext_resource type="Shader" uid="uid://cp3f5c4l6ghcx" path="res://static.gdshader" id="25_0odxb"]
 [ext_resource type="PackedScene" uid="uid://bsinpsqt2rcq4" path="res://settings_panel.tscn" id="25_lswn8"]
@@ -293,7 +293,7 @@ autostart = true
 [node name="CloakedSpawn" type="AudioStreamPlayer2D" parent="." unique_id=336997994]
 unique_name_in_owner = true
 stream = ExtResource("8_5vw27")
-volume_db = 10.0
+volume_db = 20.0
 
 [node name="EnemyDies" type="AudioStreamPlayer2D" parent="." unique_id=2083615935]
 unique_name_in_owner = true
@@ -308,7 +308,7 @@ stream = ExtResource("10_4c57u")
 [node name="OverheatAlarm" type="AudioStreamPlayer2D" parent="." unique_id=1867588754]
 unique_name_in_owner = true
 stream = ExtResource("11_efxa6")
-volume_db = 2.916
+volume_db = 6.0
 
 [node name="PowerDown" type="AudioStreamPlayer2D" parent="." unique_id=2124460282]
 unique_name_in_owner = true
@@ -328,6 +328,7 @@ volume_db = 9.906
 [node name="GameOverSound" type="AudioStreamPlayer2D" parent="." unique_id=1320346795]
 unique_name_in_owner = true
 stream = ExtResource("15_vivmo")
+volume_db = 10.0
 
 [node name="Heal" type="AudioStreamPlayer2D" parent="." unique_id=1526907786]
 unique_name_in_owner = true

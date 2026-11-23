@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://brpx3d01d6gct"
-path="res://.godot/imported/HangarClosed.wav-5d20370dbf393db659c6a1de4ccf09d0.sample"
+uid="uid://i6t51dtbggn0"
+path="res://.godot/imported/Fixed.wav-e4543e06422739e3f6717f4a5110d378.sample"
 
 [deps]
 
-source_file="res://HangarClosed.wav"
-dest_files=["res://.godot/imported/HangarClosed.wav-5d20370dbf393db659c6a1de4ccf09d0.sample"]
+source_file="res://All Sounds/Fixed.wav"
+dest_files=["res://.godot/imported/Fixed.wav-e4543e06422739e3f6717f4a5110d378.sample"]
 
 [params]
 

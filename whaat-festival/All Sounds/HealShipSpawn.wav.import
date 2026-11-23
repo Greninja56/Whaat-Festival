@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://d02u5kbsqnmxr"
-path="res://.godot/imported/HealShipSpawn.wav-9a6a1e9bb999834d058ca937b225b63c.sample"
+path="res://.godot/imported/HealShipSpawn.wav-8a27e36524ba194f1eb567aea31faa18.sample"
 
 [deps]
 
-source_file="res://HealShipSpawn.wav"
-dest_files=["res://.godot/imported/HealShipSpawn.wav-9a6a1e9bb999834d058ca937b225b63c.sample"]
+source_file="res://All Sounds/HealShipSpawn.wav"
+dest_files=["res://.godot/imported/HealShipSpawn.wav-8a27e36524ba194f1eb567aea31faa18.sample"]
 
 [params]
 

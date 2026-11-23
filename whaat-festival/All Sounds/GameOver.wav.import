@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://d0w3jhec0f3oo"
-path="res://.godot/imported/EmptyGun.wav-26838f12e637fe37c45eb419fece727f.sample"
+uid="uid://dxg1g0bl5qqt3"
+path="res://.godot/imported/GameOver.wav-d76f7a1eb56b1b97f715835bc3f7257b.sample"
 
 [deps]
 
-source_file="res://EmptyGun.wav"
-dest_files=["res://.godot/imported/EmptyGun.wav-26838f12e637fe37c45eb419fece727f.sample"]
+source_file="res://All Sounds/GameOver.wav"
+dest_files=["res://.godot/imported/GameOver.wav-d76f7a1eb56b1b97f715835bc3f7257b.sample"]
 
 [params]
 

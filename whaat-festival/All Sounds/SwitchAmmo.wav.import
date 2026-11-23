@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://dhnwu1oem5qab"
-path="res://.godot/imported/SwitchAmmo.wav-42b8d3c083f6ad44d21a1d873bc8a3d4.sample"
+path="res://.godot/imported/SwitchAmmo.wav-d609be7ed4707ddec8f6ab3ad862b5d9.sample"
 
 [deps]
 
-source_file="res://SwitchAmmo.wav"
-dest_files=["res://.godot/imported/SwitchAmmo.wav-42b8d3c083f6ad44d21a1d873bc8a3d4.sample"]
+source_file="res://All Sounds/SwitchAmmo.wav"
+dest_files=["res://.godot/imported/SwitchAmmo.wav-d609be7ed4707ddec8f6ab3ad862b5d9.sample"]
 
 [params]
 

@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://c1he1qm78bgjq"
-path="res://.godot/imported/HeavyBullet.wav-23d67a83497c79294bf771f47e1f8df4.sample"
+path="res://.godot/imported/HeavyBullet.wav-d1575637439cbe0d194afd6c08d686f3.sample"
 
 [deps]
 
-source_file="res://HeavyBullet.wav"
-dest_files=["res://.godot/imported/HeavyBullet.wav-23d67a83497c79294bf771f47e1f8df4.sample"]
+source_file="res://All Sounds/HeavyBullet.wav"
+dest_files=["res://.godot/imported/HeavyBullet.wav-d1575637439cbe0d194afd6c08d686f3.sample"]
 
 [params]
 

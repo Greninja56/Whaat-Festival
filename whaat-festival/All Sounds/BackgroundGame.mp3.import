@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://1qe0dwb7rdj"
+path="res://.godot/imported/BackgroundGame.mp3-ec5790ce486e3dd5f9fd0f410190d9a6.mp3str"
+
+[deps]
+
+source_file="res://All Sounds/BackgroundGame.mp3"
+dest_files=["res://.godot/imported/BackgroundGame.mp3-ec5790ce486e3dd5f9fd0f410190d9a6.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
