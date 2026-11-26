@@ -72,6 +72,14 @@ const NAME_LENGTH := 3
 @export var death_blasts := 70
 @export var death_blast_gap := 0.03
 @export var static_delay := 0.1
+@export var banner_text := "GAME OVER"
+@export var banner_font: Font            # optional: drag your title font here
+@export var banner_size := 200
+@export var banner_color := Color(0.4, 0.75, 1.0)
+@export var banner_fade_in := 0.5
+@export var banner_hold := 1.2
+@export var banner_fade_out := 0.5
+
 @onready var ship: TextureRect = $Ship
 
 var elapsed := 0.0
@@ -480,6 +488,7 @@ func _end_game() -> void:
 		h.queue_free()
 
 	_death_explosions()
+	await _game_over_banner()
 	_show_static_screen()
 
 func _death_explosions() -> void:
@@ -502,8 +511,6 @@ func _death_explosions() -> void:
 	)
 
 func _show_static_screen() -> void:
-	await get_tree().create_timer(death_blasts * death_blast_gap + static_delay).timeout
-
 	static_rect.modulate.a = 0.0
 	static_rect.visible = true
 	create_tween().tween_property(static_rect, "modulate:a", 1.0, 0.15)
@@ -621,3 +628,58 @@ func _random_point_on_ship() -> Vector2:
 		randf_range(rect.position.x, rect.end.x),
 		randf_range(rect.position.y, rect.end.y)
 	)
+
+func _banner_label(outline: int, outline_alpha: float, color: Color, mat: Material) -> Label:
+	var l := Label.new()
+	l.text = banner_text
+	l.set_anchors_preset(Control.PRESET_FULL_RECT)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if banner_font:
+		l.add_theme_font_override("font", banner_font)
+	l.add_theme_font_size_override("font_size", banner_size)
+	l.add_theme_color_override("font_color", color)
+	l.add_theme_constant_override("outline_size", outline)
+	l.add_theme_color_override("font_outline_color",
+		Color(banner_color.r, banner_color.g, banner_color.b, outline_alpha))
+	l.material = mat
+	return l
+
+
+func _game_over_banner() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 60                      # above the HUD, below the brightness layer
+	add_child(layer)
+
+	var root := Control.new()
+	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.pivot_offset = get_viewport_rect().size * 0.5
+	root.modulate.a = 0.0
+	root.scale = Vector2(1.25, 1.25)
+	layer.add_child(root)
+
+	var add := CanvasItemMaterial.new()
+	add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD   # makes the glow bright
+
+	# wide, faint outlines first = soft glow; bright core text last
+	root.add_child(_banner_label(40, 0.08, banner_color, add))
+	root.add_child(_banner_label(24, 0.14, banner_color, add))
+	root.add_child(_banner_label(12, 0.30, banner_color, add))
+	root.add_child(_banner_label(0, 0.0, banner_color.lightened(0.6), null))
+
+	# fade/scale in together
+	var t_in := create_tween().set_parallel(true)
+	t_in.tween_property(root, "modulate:a", 1.0, banner_fade_in)
+	t_in.tween_property(root, "scale", Vector2.ONE, banner_fade_in) \
+		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	await t_in.finished
+
+	await get_tree().create_timer(banner_hold).timeout
+
+	var t_out := create_tween()
+	t_out.tween_property(root, "modulate:a", 0.0, banner_fade_out)
+	await t_out.finished
+
+	layer.queue_free()
