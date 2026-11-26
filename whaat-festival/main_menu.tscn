@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://buanj733fx572"]
 
 [ext_resource type="AudioStream" uid="uid://rhip1hcrfgln" path="res://All Sounds/MainMenu.wav" id="1_06t4h"]
-[ext_resource type="Texture2D" uid="uid://nlb24y44bf01" path="res://background_image.png" id="1_7vrkn"]
 [ext_resource type="Script" uid="uid://bk56wt0mgp64k" path="res://menu.gd" id="1_fu7sn"]
+[ext_resource type="Texture2D" uid="uid://xlecm4fhkpvx" path="res://istockphoto-498478219-612x612.jpg" id="2_0o4t1"]
 [ext_resource type="Texture2D" uid="uid://ddaevaptyat1m" path="res://mini_ship.png" id="4_nlkkf"]
 [ext_resource type="PackedScene" uid="uid://bsinpsqt2rcq4" path="res://settings_panel.tscn" id="5_8qtwp"]
 [ext_resource type="FontFile" uid="uid://rknobyegmyc6" path="res://Space_Mono/SpaceMono-Bold.ttf" id="5_dy7ct"]
@@ -60,9 +60,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_7vrkn")
-expand_mode = 1
-stretch_mode = 6
+texture = ExtResource("2_0o4t1")
+expand_mode = 3
 
 [node name="Music" type="AudioStreamPlayer2D" parent="." unique_id=618010480]
 unique_name_in_owner = true
