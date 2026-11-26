@@ -21,6 +21,7 @@ buses/default_bus_layout="uid://ln42hifyxr1e"
 [autoload]
 
 Esp="*uid://do60ntmhld16v"
+Brightness="*uid://dvphalc3v41pt"
 
 [display]
 

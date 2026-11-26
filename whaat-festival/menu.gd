@@ -8,8 +8,14 @@ const GAME_PATH := "res://main.tscn"
 @onready var panels: Array[Control] = [%LeaderPanel, %SettingsPanel]
 @onready var leaderboard_text: Label = %LeaderboardText
 @onready var pictures: Control = %Pictures
+@export var type_speed := 45.0   # characters per second
+var type_tween: Tween
 
 var starting := false
+
+const BLUE := Color(0.35, 0.68, 0.95)
+const BLUE_LIGHT := Color(0.65, 0.88, 1.0)
+const NAVY := Color(0.04, 0.10, 0.22)
 
 func _ready() -> void:
 	%Dial.confirmed.connect(_on_dial_confirmed)
@@ -18,6 +24,8 @@ func _ready() -> void:
 		if not %SettingsPanel.visible and not buttons.visible:
 			_close())
 	_close()
+	_style_hud_button(%LeaderboardBack)
+	%LeaderboardTitle.add_theme_color_override("font_color", Color.WHITE)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") and not buttons.visible:
@@ -48,12 +56,20 @@ func _open(panel: Control) -> void:
 	pictures.visible = false
 	for p in panels:
 		p.visible = (p == panel)
+	%LeaderboardBackground.visible = (panel == %LeaderPanel || panel == %SettingsPanel)
+	%LeaderboardTitle.visible = (panel == %LeaderPanel)
 	if panel == %LeaderPanel:
 		leaderboard_text.text = _leaderboard()
+		_type_out(leaderboard_text)
+
 
 func _close() -> void:
+	if type_tween:
+		type_tween.kill()
 	for p in panels:
 		p.visible = false
+	%LeaderboardBackground.visible = false
+	%LeaderboardTitle.visible = false
 	buttons.visible = true
 	pictures.visible = true
 
@@ -78,3 +94,35 @@ func _on_dial_confirmed(i: int) -> void:
 		0: _on_play()
 		1: _open(%LeaderPanel)
 		2: _open(%SettingsPanel)
+
+func _type_out(lbl: Label) -> void:
+	if type_tween:
+		type_tween.kill()
+	lbl.visible_characters = 0
+	var total := lbl.text.length()
+	type_tween = create_tween()
+	type_tween.tween_property(lbl, "visible_characters", total, total / type_speed)
+
+func _style_hud_button(b: Button) -> void:
+	var states := {
+		"normal":  [Color(NAVY.r, NAVY.g, NAVY.b, 0.9), BLUE],
+		"hover":   [Color(0.10, 0.28, 0.55, 0.95), BLUE_LIGHT],
+		"pressed": [Color(0.03, 0.07, 0.15, 0.95), BLUE],
+		"focus":   [Color(0.10, 0.28, 0.55, 0.95), BLUE_LIGHT],
+	}
+	for state in states:
+		var s := StyleBoxFlat.new()
+		s.bg_color = states[state][0]
+		s.border_color = states[state][1]
+		s.set_border_width_all(2)
+		s.set_corner_radius_all(2)
+		s.set_content_margin_all(10)
+		if state == "hover" or state == "focus":
+			s.shadow_color = Color(BLUE.r, BLUE.g, BLUE.b, 0.5)
+			s.shadow_size = 8
+		b.add_theme_stylebox_override(state, s)
+	b.add_theme_color_override("font_color", BLUE_LIGHT)
+	b.add_theme_color_override("font_hover_color", Color.WHITE)
+	b.add_theme_color_override("font_pressed_color", BLUE)
+	b.add_theme_font_size_override("font_size", 20)
+	b.custom_minimum_size = Vector2(180, 40)

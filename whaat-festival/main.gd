@@ -69,8 +69,8 @@ const NAME_LENGTH := 3
 @export var tint_pulse := true
 
 @export_group("Game Over")
-@export var death_blasts := 40
-@export var death_blast_gap := 0.02
+@export var death_blasts := 70
+@export var death_blast_gap := 0.03
 @export var static_delay := 0.1
 @onready var ship: TextureRect = $Ship
 
@@ -516,7 +516,7 @@ func _show_static_screen() -> void:
 	game_over_label.visible = true
 	if _qualifies():
 		entering_name = true
-		game_over_label.text = "GAME OVER\nScore: %d\nNew high score! Enter %d characters:" % [score, NAME_LENGTH]
+		game_over_label.text = "GAME OVER\nScore: %d\nNew high score! Enter your %d initials:" % [score, NAME_LENGTH]
 		name_entry.text = ""
 		name_entry.visible = true
 		name_entry.grab_focus()

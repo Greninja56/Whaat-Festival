@@ -3,6 +3,7 @@
 [ext_resource type="AudioStream" uid="uid://rhip1hcrfgln" path="res://All Sounds/MainMenu.wav" id="1_06t4h"]
 [ext_resource type="Script" uid="uid://bk56wt0mgp64k" path="res://menu.gd" id="1_fu7sn"]
 [ext_resource type="Texture2D" uid="uid://xlecm4fhkpvx" path="res://main_background.jpg" id="2_0o4t1"]
+[ext_resource type="Texture2D" uid="uid://caixdwhk7h0ma" path="res://leaderboard_bakground.jpg" id="3_w44g7"]
 [ext_resource type="Texture2D" uid="uid://ddaevaptyat1m" path="res://mini_ship.png" id="4_nlkkf"]
 [ext_resource type="PackedScene" uid="uid://bsinpsqt2rcq4" path="res://settings_panel.tscn" id="5_8qtwp"]
 [ext_resource type="FontFile" uid="uid://rknobyegmyc6" path="res://Space_Mono/SpaceMono-Bold.ttf" id="5_dy7ct"]
@@ -18,11 +19,14 @@
 bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cm266"]
-bg_color = Color(0.52156866, 0.6745098, 0.24313726, 1)
+bg_color = Color(0.04, 0.1, 0.22, 0.9)
 border_color = Color(0.52156866, 0.6745098, 0.24313726, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g8g3n"]
-bg_color = Color(0.08235294, 0.39215687, 0.4117647, 1)
+bg_color = Color(0.1, 0.28, 0.55, 0.95)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8u0te"]
+bg_color = Color(0.03, 0.07, 0.15, 0.95)
 
 [node name="MainMenu" type="Control" unique_id=386725782]
 layout_mode = 3
@@ -43,6 +47,37 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_0o4t1")
 expand_mode = 3
+
+[node name="LeaderboardBackground" type="TextureRect" parent="." unique_id=1176430037]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_w44g7")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="LeaderboardTitle" type="Label" parent="." unique_id=1286387470]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -74.0
+offset_top = 103.0
+offset_right = 74.0
+offset_bottom = 136.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("5_dy7ct")
+theme_override_font_sizes/font_size = 22
+text = "Leaderboard"
+horizontal_alignment = 1
 
 [node name="Music" type="AudioStreamPlayer2D" parent="." unique_id=618010480]
 unique_name_in_owner = true
@@ -103,9 +138,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -240.0
-offset_top = -188.0
+offset_top = -184.0
 offset_right = 240.0
-offset_bottom = 162.0
+offset_bottom = 166.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_w44g7")
@@ -125,10 +160,11 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(80, 40)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_cm266")
 theme_override_styles/hover = SubResource("StyleBoxFlat_g8g3n")
-text = "Back"
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_8u0te")
+text = "BACK"
 
 [node name="Pictures" type="Control" parent="." unique_id=164991272]
 unique_name_in_owner = true
