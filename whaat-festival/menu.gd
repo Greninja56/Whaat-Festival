@@ -12,9 +12,7 @@ const GAME_PATH := "res://main.tscn"
 var starting := false
 
 func _ready() -> void:
-	%PlayButton.pressed.connect(_on_play)
-	%LeaderboardButton.pressed.connect(_open.bind(%LeaderPanel))
-	%SettingsButton.pressed.connect(_open.bind(%SettingsPanel))
+	%Dial.confirmed.connect(_on_dial_confirmed)
 	%LeaderboardBack.pressed.connect(_close)
 	%SettingsPanel.visibility_changed.connect(func() -> void:
 		if not %SettingsPanel.visible and not buttons.visible:
@@ -74,3 +72,9 @@ func _leaderboard() -> String:
 		else:
 			lines.append("%2d.  ---  0" % [i + 1])
 	return "\n".join(lines)
+	
+func _on_dial_confirmed(i: int) -> void:
+	match i:
+		0: _on_play()
+		1: _open(%LeaderPanel)
+		2: _open(%SettingsPanel)

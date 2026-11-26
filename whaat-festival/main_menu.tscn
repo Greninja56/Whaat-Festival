@@ -2,36 +2,17 @@
 
 [ext_resource type="AudioStream" uid="uid://rhip1hcrfgln" path="res://All Sounds/MainMenu.wav" id="1_06t4h"]
 [ext_resource type="Script" uid="uid://bk56wt0mgp64k" path="res://menu.gd" id="1_fu7sn"]
-[ext_resource type="Texture2D" uid="uid://xlecm4fhkpvx" path="res://istockphoto-498478219-612x612.jpg" id="2_0o4t1"]
+[ext_resource type="Texture2D" uid="uid://xlecm4fhkpvx" path="res://main_background.jpg" id="2_0o4t1"]
 [ext_resource type="Texture2D" uid="uid://ddaevaptyat1m" path="res://mini_ship.png" id="4_nlkkf"]
 [ext_resource type="PackedScene" uid="uid://bsinpsqt2rcq4" path="res://settings_panel.tscn" id="5_8qtwp"]
 [ext_resource type="FontFile" uid="uid://rknobyegmyc6" path="res://Space_Mono/SpaceMono-Bold.ttf" id="5_dy7ct"]
+[ext_resource type="Script" uid="uid://cc13oikodq383" path="res://dial.gd" id="5_j5v2v"]
 [ext_resource type="Texture2D" uid="uid://bu5xsg08go3wn" path="res://normal.png" id="6_8qtwp"]
 [ext_resource type="Texture2D" uid="uid://c1ph0maqo12nd" path="res://ThomasShipBiggerEven.png" id="6_qe12f"]
-[ext_resource type="Texture2D" uid="uid://haq5urqdpvqc" path="res://bullet.png" id="7_0o4t1"]
+[ext_resource type="Texture2D" uid="uid://dsriu3aj23u4g" path="res://main_bullet.png" id="7_0o4t1"]
 [ext_resource type="Texture2D" uid="uid://mwtnkmek3ec5" path="res://slow_enemy.png" id="7_dy7ct"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fu7sn"]
-bg_color = Color(0.52156866, 0.6745098, 0.24313726, 1)
-border_color = Color(0.52156866, 0.6745098, 0.24313726, 1)
-corner_detail = 12
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8qtwp"]
-bg_color = Color(0.038996402, 0.333799, 0.49741966, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jix8l"]
-bg_color = Color(0.6745098, 0.77254903, 0.2901961, 1)
-corner_detail = 12
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0o4t1"]
-bg_color = Color(0.082340725, 0.3929437, 0.41037148, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nlkkf"]
-bg_color = Color(0.52156866, 0.6745098, 0.24313726, 1)
-corner_detail = 12
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j5v2v"]
-bg_color = Color(0.08235294, 0.39215687, 0.4117647, 1)
+[ext_resource type="FontFile" uid="uid://b2n1jh0y6gtay" path="res://Space_Mono/SpaceMono-Italic.ttf" id="7_iotk1"]
+[ext_resource type="Texture2D" uid="uid://bpxtjhoikj7xf" path="res://cloaked.png" id="11_0k4wn"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w44g7"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -86,45 +67,30 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PlayButton" type="Button" parent="Buttons" unique_id=421890031]
+[node name="Dial" type="Control" parent="Buttons" unique_id=1535534755]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = 824.0
-offset_top = 150.0
-offset_right = 964.0
-offset_bottom = 206.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_fu7sn")
-theme_override_styles/hover = SubResource("StyleBoxFlat_8qtwp")
-text = "Play"
-
-[node name="LeaderboardButton" type="Button" parent="Buttons" unique_id=109702910]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 824.0
-offset_top = 250.0
-offset_right = 964.0
-offset_bottom = 306.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_jix8l")
-theme_override_styles/hover = SubResource("StyleBoxFlat_0o4t1")
-text = "Leaderboard"
-
-[node name="SettingsButton" type="Button" parent="Buttons" unique_id=1035666205]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 825.0
-offset_top = 350.0
-offset_right = 965.0
-offset_bottom = 406.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_nlkkf")
-theme_override_styles/hover = SubResource("StyleBoxFlat_j5v2v")
-text = "Settings"
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = -20.0
+offset_right = 28.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+script = ExtResource("5_j5v2v")
+label_font = ExtResource("5_dy7ct")
+label_font_size = 30
+selected_color = Color(0.88235295, 0.70980394, 0.003921569, 1)
+dim_color = Color(1, 1, 1, 0.8)
+hint_font = ExtResource("7_iotk1")
+knob_color = Color(0.35686275, 0.60784316, 0.15294118, 1)
+rim_color = Color(0.7254902, 0.84705883, 0.34117648, 1)
+pointer_color = Color(0.88235295, 0.70980394, 0.003921569, 1)
+hint_text = "ENTER to select"
 
 [node name="LeaderPanel" type="PanelContainer" parent="." unique_id=1565415172]
 unique_name_in_owner = true
@@ -186,42 +152,312 @@ vertical_alignment = 2
 
 [node name="TitleFighter" type="TextureRect" parent="Pictures" unique_id=697344610]
 layout_mode = 0
-offset_left = 601.0
-offset_top = 484.0
-offset_right = 723.0
-offset_bottom = 606.0
+offset_left = 777.00006
+offset_top = 524.00006
+offset_right = 899.00006
+offset_bottom = 646.00006
 rotation = 1.5707964
-scale = Vector2(0.3, 0.3)
+scale = Vector2(0.15, 0.15)
 texture = ExtResource("4_nlkkf")
+
+[node name="TitleBullet" type="TextureRect" parent="Pictures" unique_id=991674947]
+layout_mode = 0
+offset_left = 803.0
+offset_top = 508.99997
+offset_right = 1411.0
+offset_bottom = 1117.0
+rotation = 1.5707964
+scale = Vector2(0.01, 0.01)
+texture = ExtResource("7_0o4t1")
+
+[node name="TitleBullet2" type="TextureRect" parent="Pictures" unique_id=888896819]
+layout_mode = 0
+offset_left = 837.0
+offset_top = 543.0
+offset_right = 1445.0
+offset_bottom = 1151.0
+rotation = 1.5707964
+scale = Vector2(0.01, 0.01)
+texture = ExtResource("7_0o4t1")
+
+[node name="TitleBullet3" type="TextureRect" parent="Pictures" unique_id=233139628]
+layout_mode = 0
+offset_left = 820.0
+offset_top = 514.0
+offset_right = 1428.0
+offset_bottom = 1122.0
+rotation = 1.5707964
+scale = Vector2(0.01, 0.01)
+texture = ExtResource("7_0o4t1")
+
+[node name="TitleBullet4" type="TextureRect" parent="Pictures" unique_id=1710308809]
+layout_mode = 0
+offset_left = 816.0
+offset_top = 497.99997
+offset_right = 1424.0
+offset_bottom = 1106.0
+rotation = 1.5707964
+scale = Vector2(0.01, 0.01)
+texture = ExtResource("7_0o4t1")
+
+[node name="TitleBullet5" type="TextureRect" parent="Pictures" unique_id=2063240891]
+layout_mode = 0
+offset_left = 808.0
+offset_top = 564.0
+offset_right = 1416.0
+offset_bottom = 1172.0
+rotation = 1.5707964
+scale = Vector2(0.01, 0.01)
+texture = ExtResource("7_0o4t1")
+
+[node name="TitleBullet6" type="TextureRect" parent="Pictures" unique_id=1511081302]
+layout_mode = 0
+offset_left = 782.0
+offset_top = 502.99997
+offset_right = 1390.0
+offset_bottom = 1111.0
+rotation = 1.5707964
+scale = Vector2(0.01, 0.01)
+texture = ExtResource("7_0o4t1")
+
+[node name="TitleBullet7" type="TextureRect" parent="Pictures" unique_id=433511719]
+layout_mode = 0
+offset_left = 811.0
+offset_top = 546.0
+offset_right = 1419.0
+offset_bottom = 1154.0
+rotation = 1.5707964
+scale = Vector2(0.01, 0.01)
+texture = ExtResource("7_0o4t1")
+
+[node name="TitleBullet8" type="TextureRect" parent="Pictures" unique_id=163052]
+layout_mode = 0
+offset_left = 812.0
+offset_top = 523.0
+offset_right = 1420.0
+offset_bottom = 1131.0
+rotation = 1.5707964
+scale = Vector2(0.01, 0.01)
+texture = ExtResource("7_0o4t1")
+
+[node name="TitleBullet9" type="TextureRect" parent="Pictures" unique_id=396953698]
+layout_mode = 0
+offset_left = 793.0
+offset_top = 519.0
+offset_right = 1401.0
+offset_bottom = 1127.0
+rotation = 1.5707964
+scale = Vector2(0.01, 0.01)
+texture = ExtResource("7_0o4t1")
+
+[node name="TitleBullet10" type="TextureRect" parent="Pictures" unique_id=183447418]
+layout_mode = 0
+offset_left = 790.0
+offset_top = 554.0
+offset_right = 1398.0
+offset_bottom = 1162.0
+rotation = 1.5707964
+scale = Vector2(0.01, 0.01)
+texture = ExtResource("7_0o4t1")
+
+[node name="TitleBullet11" type="TextureRect" parent="Pictures" unique_id=1223056588]
+layout_mode = 0
+offset_left = 823.0
+offset_top = 532.0
+offset_right = 1431.0
+offset_bottom = 1140.0
+rotation = 1.5707964
+scale = Vector2(0.01, 0.01)
+texture = ExtResource("7_0o4t1")
+
+[node name="TitleBullet12" type="TextureRect" parent="Pictures" unique_id=880093647]
+layout_mode = 0
+offset_left = 638.74756
+offset_top = 200.0
+offset_right = 1246.7476
+offset_bottom = 808.0
+rotation = 0.66413623
+scale = Vector2(0.01, 0.01)
+texture = ExtResource("7_0o4t1")
+
+[node name="TitleBullet13" type="TextureRect" parent="Pictures" unique_id=838364950]
+layout_mode = 0
+offset_left = 672.74756
+offset_top = 234.00003
+offset_right = 1280.7476
+offset_bottom = 842.0
+rotation = 0.66413623
+scale = Vector2(0.01, 0.01)
+texture = ExtResource("7_0o4t1")
+
+[node name="TitleBullet14" type="TextureRect" parent="Pictures" unique_id=839825469]
+layout_mode = 0
+offset_left = 655.74756
+offset_top = 205.00003
+offset_right = 1263.7476
+offset_bottom = 813.0
+rotation = 0.66413623
+scale = Vector2(0.01, 0.01)
+texture = ExtResource("7_0o4t1")
+
+[node name="TitleBullet15" type="TextureRect" parent="Pictures" unique_id=1262773739]
+layout_mode = 0
+offset_left = 651.74756
+offset_top = 189.0
+offset_right = 1259.7476
+offset_bottom = 797.0
+rotation = 0.66413623
+scale = Vector2(0.01, 0.01)
+texture = ExtResource("7_0o4t1")
+
+[node name="TitleBullet16" type="TextureRect" parent="Pictures" unique_id=2030643649]
+layout_mode = 0
+offset_left = 643.74756
+offset_top = 255.00003
+offset_right = 1251.7476
+offset_bottom = 863.0
+rotation = 0.66413623
+scale = Vector2(0.01, 0.01)
+texture = ExtResource("7_0o4t1")
+
+[node name="TitleBullet17" type="TextureRect" parent="Pictures" unique_id=1117464290]
+layout_mode = 0
+offset_left = 617.74756
+offset_top = 194.0
+offset_right = 1225.7476
+offset_bottom = 802.0
+rotation = 0.66413623
+scale = Vector2(0.01, 0.01)
+texture = ExtResource("7_0o4t1")
+
+[node name="TitleBullet18" type="TextureRect" parent="Pictures" unique_id=2016829203]
+layout_mode = 0
+offset_left = 646.74756
+offset_top = 237.00003
+offset_right = 1254.7476
+offset_bottom = 845.0
+rotation = 0.66413623
+scale = Vector2(0.01, 0.01)
+texture = ExtResource("7_0o4t1")
+
+[node name="TitleBullet19" type="TextureRect" parent="Pictures" unique_id=1111176272]
+layout_mode = 0
+offset_left = 647.74756
+offset_top = 214.00003
+offset_right = 1255.7476
+offset_bottom = 822.0
+rotation = 0.66413623
+scale = Vector2(0.01, 0.01)
+texture = ExtResource("7_0o4t1")
+
+[node name="TitleBullet20" type="TextureRect" parent="Pictures" unique_id=1241572308]
+layout_mode = 0
+offset_left = 628.74756
+offset_top = 210.00003
+offset_right = 1236.7476
+offset_bottom = 818.0
+rotation = 0.66413623
+scale = Vector2(0.01, 0.01)
+texture = ExtResource("7_0o4t1")
+
+[node name="TitleBullet21" type="TextureRect" parent="Pictures" unique_id=1826740622]
+layout_mode = 0
+offset_left = 625.74756
+offset_top = 245.00003
+offset_right = 1233.7476
+offset_bottom = 853.0
+rotation = 0.66413623
+scale = Vector2(0.01, 0.01)
+texture = ExtResource("7_0o4t1")
+
+[node name="TitleBullet22" type="TextureRect" parent="Pictures" unique_id=2085723947]
+layout_mode = 0
+offset_left = 658.74756
+offset_top = 223.00003
+offset_right = 1266.7476
+offset_bottom = 831.0
+rotation = 0.66413623
+scale = Vector2(0.01, 0.01)
+texture = ExtResource("7_0o4t1")
 
 [node name="TitleFighter2" type="TextureRect" parent="Pictures" unique_id=2019781627]
 layout_mode = 0
-offset_left = 602.0
-offset_top = 562.0
-offset_right = 724.0
-offset_bottom = 684.0
+offset_left = 755.0
+offset_top = 547.0
+offset_right = 877.0
+offset_bottom = 669.0
 rotation = 1.5707964
-scale = Vector2(0.3, 0.3)
+scale = Vector2(0.15, 0.15)
 texture = ExtResource("4_nlkkf")
 
 [node name="TitleFighter3" type="TextureRect" parent="Pictures" unique_id=253193490]
 layout_mode = 0
-offset_left = 643.0
-offset_top = 525.0
-offset_right = 765.0
-offset_bottom = 647.0
+offset_left = 756.0
+offset_top = 499.0
+offset_right = 878.0
+offset_bottom = 621.0
 rotation = 1.5707964
-scale = Vector2(0.3, 0.3)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("4_nlkkf")
+
+[node name="TitleFighter11" type="TextureRect" parent="Pictures" unique_id=1843752341]
+layout_mode = 0
+offset_left = 395.0
+offset_top = 539.99994
+offset_right = 517.0
+offset_bottom = 661.99994
+rotation = 1.006821
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("4_nlkkf")
+
+[node name="TitleFighter12" type="TextureRect" parent="Pictures" unique_id=1278115237]
+layout_mode = 0
+offset_left = 199.99997
+offset_top = 511.99997
+offset_right = 321.99997
+offset_bottom = 634.0
+rotation = 0.5881973
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("4_nlkkf")
+
+[node name="TitleFighter13" type="TextureRect" parent="Pictures" unique_id=7726858]
+layout_mode = 0
+offset_left = 342.00003
+offset_top = 483.0
+offset_right = 464.00003
+offset_bottom = 605.0
+rotation = 1.5707964
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("4_nlkkf")
+
+[node name="TitleFighter7" type="TextureRect" parent="Pictures" unique_id=285052334]
+layout_mode = 0
+offset_left = 722.0
+offset_top = 566.0
+offset_right = 844.0
+offset_bottom = 688.0
+rotation = 1.5707964
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("4_nlkkf")
+
+[node name="TitleFighter8" type="TextureRect" parent="Pictures" unique_id=204783896]
+layout_mode = 0
+offset_left = 732.0
+offset_top = 478.0
+offset_right = 854.0
+offset_bottom = 600.0
+rotation = 1.5707964
+scale = Vector2(0.15, 0.15)
 texture = ExtResource("4_nlkkf")
 
 [node name="TitleFighter4" type="TextureRect" parent="Pictures" unique_id=697780644]
 layout_mode = 0
-offset_left = 576.0
-offset_top = 313.0
-offset_right = 698.0
-offset_bottom = 435.0
+offset_left = 600.0
+offset_top = 279.99997
+offset_right = 722.0
+offset_bottom = 401.99997
 rotation = 0.62752736
-scale = Vector2(0.3, 0.3)
+scale = Vector2(0.15, 0.15)
 texture = ExtResource("4_nlkkf")
 
 [node name="TitleFighter5" type="TextureRect" parent="Pictures" unique_id=1808865483]
@@ -231,7 +467,27 @@ offset_top = 250.99997
 offset_right = 684.0
 offset_bottom = 373.0
 rotation = 0.66590786
-scale = Vector2(0.3, 0.3)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("4_nlkkf")
+
+[node name="TitleFighter9" type="TextureRect" parent="Pictures" unique_id=1469449043]
+layout_mode = 0
+offset_left = 603.0
+offset_top = 235.0
+offset_right = 725.0
+offset_bottom = 357.00003
+rotation = 0.66590786
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("4_nlkkf")
+
+[node name="TitleFighter10" type="TextureRect" parent="Pictures" unique_id=641839018]
+layout_mode = 0
+offset_left = 639.0
+offset_top = 259.0
+offset_right = 761.0
+offset_bottom = 381.00003
+rotation = 0.66590786
+scale = Vector2(0.15, 0.15)
 texture = ExtResource("4_nlkkf")
 
 [node name="TitleFighter6" type="TextureRect" parent="Pictures" unique_id=1840919876]
@@ -241,246 +497,137 @@ offset_top = 315.00003
 offset_right = 764.00006
 offset_bottom = 437.00003
 rotation = 0.49380273
-scale = Vector2(0.3, 0.3)
+scale = Vector2(0.15, 0.15)
 texture = ExtResource("4_nlkkf")
-
-[node name="TitleBullet" type="TextureRect" parent="Pictures" unique_id=206278832]
-layout_mode = 0
-offset_left = 603.99994
-offset_top = 278.99997
-offset_right = 1212.0
-offset_bottom = 887.0
-rotation = 0.49380273
-scale = Vector2(0.02, 0.02)
-texture = ExtResource("7_0o4t1")
-
-[node name="TitleBullet2" type="TextureRect" parent="Pictures" unique_id=1209687715]
-layout_mode = 0
-offset_left = 601.0
-offset_top = 311.00003
-offset_right = 1209.0
-offset_bottom = 919.0
-rotation = 0.49380273
-scale = Vector2(0.02, 0.02)
-texture = ExtResource("7_0o4t1")
-
-[node name="TitleBullet3" type="TextureRect" parent="Pictures" unique_id=2062308093]
-layout_mode = 0
-offset_left = 643.0
-offset_top = 281.00003
-offset_right = 1251.0
-offset_bottom = 889.0
-rotation = 0.49380273
-scale = Vector2(0.02, 0.02)
-texture = ExtResource("7_0o4t1")
-
-[node name="TitleBullet4" type="TextureRect" parent="Pictures" unique_id=351540096]
-layout_mode = 0
-offset_left = 591.0
-offset_top = 243.99998
-offset_right = 1199.0
-offset_bottom = 852.0
-rotation = 0.49380273
-scale = Vector2(0.02, 0.02)
-texture = ExtResource("7_0o4t1")
-
-[node name="TitleBullet5" type="TextureRect" parent="Pictures" unique_id=2081655850]
-layout_mode = 0
-offset_left = 618.0
-offset_top = 252.00003
-offset_right = 1226.0
-offset_bottom = 860.0
-rotation = 0.49380273
-scale = Vector2(0.02, 0.02)
-texture = ExtResource("7_0o4t1")
-
-[node name="TitleBullet6" type="TextureRect" parent="Pictures" unique_id=878307223]
-layout_mode = 0
-offset_left = 622.99994
-offset_top = 305.99997
-offset_right = 1231.0
-offset_bottom = 914.0
-rotation = 0.49380273
-scale = Vector2(0.02, 0.02)
-texture = ExtResource("7_0o4t1")
-
-[node name="TitleBullet7" type="TextureRect" parent="Pictures" unique_id=2022678981]
-layout_mode = 0
-offset_left = 673.99994
-offset_top = 248.99997
-offset_right = 1282.0
-offset_bottom = 857.0
-rotation = 0.49380273
-scale = Vector2(0.02, 0.02)
-texture = ExtResource("7_0o4t1")
-
-[node name="TitleBullet8" type="TextureRect" parent="Pictures" unique_id=1289717587]
-layout_mode = 0
-offset_left = 622.0
-offset_top = 216.0
-offset_right = 1230.0
-offset_bottom = 824.0
-rotation = 0.49380273
-scale = Vector2(0.02, 0.02)
-texture = ExtResource("7_0o4t1")
-
-[node name="TitleBullet9" type="TextureRect" parent="Pictures" unique_id=1472453027]
-layout_mode = 0
-offset_left = 702.99994
-offset_top = 537.0
-offset_right = 1311.0
-offset_bottom = 1145.0
-rotation = 1.5787086
-scale = Vector2(0.02, 0.02)
-texture = ExtResource("7_0o4t1")
-
-[node name="TitleBullet10" type="TextureRect" parent="Pictures" unique_id=1125437380]
-layout_mode = 0
-offset_left = 732.00006
-offset_top = 531.0
-offset_right = 1340.0001
-offset_bottom = 1139.0
-rotation = 1.5787086
-scale = Vector2(0.02, 0.02)
-texture = ExtResource("7_0o4t1")
-
-[node name="TitleBullet11" type="TextureRect" parent="Pictures" unique_id=1626657444]
-layout_mode = 0
-offset_left = 652.00006
-offset_top = 569.0
-offset_right = 1260.0001
-offset_bottom = 1177.0
-rotation = 1.5787086
-scale = Vector2(0.02, 0.02)
-texture = ExtResource("7_0o4t1")
-
-[node name="TitleBullet12" type="TextureRect" parent="Pictures" unique_id=848737783]
-layout_mode = 0
-offset_left = 669.00006
-offset_top = 549.0
-offset_right = 1277.0001
-offset_bottom = 1157.0
-rotation = 1.5787086
-scale = Vector2(0.02, 0.02)
-texture = ExtResource("7_0o4t1")
-
-[node name="TitleBullet13" type="TextureRect" parent="Pictures" unique_id=1902765848]
-layout_mode = 0
-offset_left = 727.00006
-offset_top = 560.0
-offset_right = 1335.0001
-offset_bottom = 1168.0
-rotation = 1.5787086
-scale = Vector2(0.02, 0.02)
-texture = ExtResource("7_0o4t1")
-
-[node name="TitleBullet14" type="TextureRect" parent="Pictures" unique_id=687049806]
-layout_mode = 0
-offset_left = 692.00006
-offset_top = 514.0
-offset_right = 1300.0001
-offset_bottom = 1122.0
-rotation = 1.5787086
-scale = Vector2(0.02, 0.02)
-texture = ExtResource("7_0o4t1")
-
-[node name="TitleBullet15" type="TextureRect" parent="Pictures" unique_id=1064085882]
-layout_mode = 0
-offset_left = 681.00006
-offset_top = 590.0
-offset_right = 1289.0001
-offset_bottom = 1198.0
-rotation = 1.5787086
-scale = Vector2(0.02, 0.02)
-texture = ExtResource("7_0o4t1")
-
-[node name="TitleBullet16" type="TextureRect" parent="Pictures" unique_id=1684681116]
-layout_mode = 0
-offset_left = 754.00006
-offset_top = 523.0
-offset_right = 1362.0001
-offset_bottom = 1131.0
-rotation = 1.5787086
-scale = Vector2(0.02, 0.02)
-texture = ExtResource("7_0o4t1")
 
 [node name="TitleBigEnemy" type="TextureRect" parent="Pictures" unique_id=1271940899]
 layout_mode = 0
-offset_left = 696.0
-offset_top = -22.0
-offset_right = 1740.0
-offset_bottom = 1150.0
+offset_left = 701.0
+offset_top = 40.999977
+offset_right = 1745.0
+offset_bottom = 1213.0
 rotation = 0.5013505
-scale = Vector2(0.19, 0.19)
+scale = Vector2(0.1, 0.1)
 texture = ExtResource("7_dy7ct")
 
 [node name="Cruiser" type="TextureRect" parent="Pictures" unique_id=816535395]
 layout_mode = 0
-offset_left = 50.000008
-offset_top = 479.0
-offset_right = 2610.0
-offset_bottom = 1119.0
-scale = Vector2(0.2, 0.2)
+offset_left = -91.0
+offset_top = 454.0
+offset_right = 2469.0
+offset_bottom = 1094.0
+rotation = 0.09109999
+scale = Vector2(0.35, 0.35)
 texture = ExtResource("6_qe12f")
 
 [node name="TitleEnemy" type="TextureRect" parent="Pictures" unique_id=1348565321]
 layout_mode = 0
-offset_left = 886.0
-offset_top = 580.0
-offset_right = 1008.0
-offset_bottom = 702.0
+offset_left = 1040.0
+offset_top = 566.0
+offset_right = 1162.0
+offset_bottom = 688.0
 rotation = 1.5707964
-scale = Vector2(0.3, 0.3)
+scale = Vector2(0.15, 0.15)
 texture = ExtResource("6_8qtwp")
 
 [node name="TitleEnemy2" type="TextureRect" parent="Pictures" unique_id=1998615606]
 layout_mode = 0
-offset_left = 1023.0
-offset_top = 592.0
-offset_right = 1145.0
-offset_bottom = 714.0
+offset_left = 1029.0
+offset_top = 491.0
+offset_right = 1151.0
+offset_bottom = 613.0
 rotation = 1.5707964
-scale = Vector2(0.3, 0.3)
+scale = Vector2(0.15, 0.15)
 texture = ExtResource("6_8qtwp")
 
 [node name="TitleEnemy3" type="TextureRect" parent="Pictures" unique_id=1798592136]
 layout_mode = 0
-offset_left = 1004.0
-offset_top = 539.0
-offset_right = 1126.0
-offset_bottom = 661.0
+offset_left = 1050.0
+offset_top = 525.0
+offset_right = 1172.0
+offset_bottom = 647.0
 rotation = 1.5707964
-scale = Vector2(0.3, 0.3)
+scale = Vector2(0.15, 0.15)
 texture = ExtResource("6_8qtwp")
+
+[node name="TitleEnemy9" type="TextureRect" parent="Pictures" unique_id=342081400]
+layout_mode = 0
+offset_left = 801.2672
+offset_top = 132.0
+offset_right = 923.2672
+offset_bottom = 254.0
+rotation = 0.6632677
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("11_0k4wn")
+
+[node name="TitleEnemy10" type="TextureRect" parent="Pictures" unique_id=1520611846]
+layout_mode = 0
+offset_left = 790.2672
+offset_top = 57.0
+offset_right = 912.2672
+offset_bottom = 179.0
+rotation = 0.6632677
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("11_0k4wn")
+
+[node name="TitleEnemy11" type="TextureRect" parent="Pictures" unique_id=2139999224]
+layout_mode = 0
+offset_left = 811.2672
+offset_top = 91.0
+offset_right = 933.2672
+offset_bottom = 213.0
+rotation = 0.6632677
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("11_0k4wn")
 
 [node name="TitleEnemy4" type="TextureRect" parent="Pictures" unique_id=1553809559]
 layout_mode = 0
-offset_left = 941.0
-offset_top = 599.0
-offset_right = 1063.0
-offset_bottom = 721.0
+offset_left = 992.0
+offset_top = 538.0
+offset_right = 1114.0
+offset_bottom = 660.0
 rotation = 1.5707964
-scale = Vector2(0.3, 0.3)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("6_8qtwp")
+
+[node name="TitleEnemy8" type="TextureRect" parent="Pictures" unique_id=81003278]
+layout_mode = 0
+offset_left = 974.0
+offset_top = 515.0
+offset_right = 1096.0
+offset_bottom = 637.0
+rotation = 1.5707964
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("6_8qtwp")
+
+[node name="TitleEnemy7" type="TextureRect" parent="Pictures" unique_id=1033131568]
+layout_mode = 0
+offset_left = 973.0
+offset_top = 564.0
+offset_right = 1073.0
+offset_bottom = 686.0
+rotation = 1.5707964
+scale = Vector2(0.15, 0.15)
 texture = ExtResource("6_8qtwp")
 
 [node name="TitleEnemy5" type="TextureRect" parent="Pictures" unique_id=528528602]
 layout_mode = 0
-offset_left = 923.0
-offset_top = 546.0
-offset_right = 1045.0
-offset_bottom = 668.0
+offset_left = 1019.0
+offset_top = 547.00006
+offset_right = 1141.0
+offset_bottom = 669.00006
 rotation = 1.5707964
-scale = Vector2(0.3, 0.3)
+scale = Vector2(0.15, 0.15)
 texture = ExtResource("6_8qtwp")
 
 [node name="TitleEnemy6" type="TextureRect" parent="Pictures" unique_id=342398868]
 layout_mode = 0
-offset_left = 950.0
-offset_top = 504.0
-offset_right = 1072.0
-offset_bottom = 626.0
+offset_left = 1006.0
+offset_top = 512.0
+offset_right = 1128.0
+offset_bottom = 634.0
 rotation = 1.5707964
-scale = Vector2(0.3, 0.3)
+scale = Vector2(0.15, 0.15)
 texture = ExtResource("6_8qtwp")
 
 [node name="Title" type="Label" parent="Pictures" unique_id=884842461]

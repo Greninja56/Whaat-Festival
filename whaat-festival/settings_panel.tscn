@@ -46,7 +46,7 @@ layout_mode = 2
 
 [node name="MasterVol" type="Label" parent="VBoxContainer" unique_id=1862721495]
 layout_mode = 2
-text = "All Volume"
+text = "Game Volume"
 horizontal_alignment = 1
 
 [node name="MasterSlider" type="HSlider" parent="VBoxContainer" unique_id=1870666946]
@@ -59,7 +59,7 @@ value = 0.5
 
 [node name="MusicVol" type="Label" parent="VBoxContainer" unique_id=1492774770]
 layout_mode = 2
-text = "Music Volume"
+text = "Music"
 horizontal_alignment = 1
 
 [node name="MusicSlider" type="HSlider" parent="VBoxContainer" unique_id=1647642140]

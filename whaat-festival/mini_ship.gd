@@ -12,7 +12,7 @@ enum State { LAUNCH, ACTIVE, RETURN }
 @export var fire_rate := 1.5
 @export var bullet_speed := 400.0
 @export var damage := 0.4
-@export var bullet_color := Color(1.0, 0.2, 0.2)
+@export var bullet_color := Color("ff3333ff")
 @export var aim_at_enemies := true
 
 @export_group("Muzzle Flash")
