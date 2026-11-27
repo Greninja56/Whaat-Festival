@@ -156,7 +156,7 @@ layer = 5
 [node name="AmmoLabel" type="Label" parent="HUD" unique_id=1495064037]
 offset_right = 40.0
 offset_bottom = 23.0
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 18
 
 [node name="GameOver" type="Label" parent="HUD" unique_id=729361949]
 unique_name_in_owner = true
@@ -225,9 +225,9 @@ grow_vertical = 2
 unique_name_in_owner = true
 custom_minimum_size = Vector2(110, 2)
 offset_left = 2.0
-offset_top = 114.0
+offset_top = 90.0
 offset_right = 112.0
-offset_bottom = 118.0
+offset_bottom = 94.0
 theme_override_styles/fill = SubResource("StyleBoxFlat_ryguw")
 max_value = 20.0
 step = 0.0
@@ -237,9 +237,9 @@ show_percentage = false
 [node name="ReloadNormal" type="ProgressBar" parent="HUD" unique_id=1386218657]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(110, 4)
-offset_top = 37.0
+offset_top = 30.0
 offset_right = 200.0
-offset_bottom = 41.0
+offset_bottom = 34.0
 theme_override_styles/fill = SubResource("StyleBoxFlat_0odxb")
 max_value = 1.0
 show_percentage = false
@@ -248,9 +248,9 @@ show_percentage = false
 unique_name_in_owner = true
 custom_minimum_size = Vector2(110, 4)
 offset_left = 1.0
-offset_top = 73.0
+offset_top = 60.0
 offset_right = 151.0
-offset_bottom = 77.0
+offset_bottom = 64.0
 theme_override_styles/fill = SubResource("StyleBoxFlat_1u8w0")
 max_value = 1.0
 show_percentage = false
@@ -407,6 +407,7 @@ text = "Settings"
 [node name="StaticLayer" type="CanvasLayer" parent="." unique_id=710943915]
 unique_name_in_owner = true
 layer = 2
+visible = false
 
 [node name="StaticRect" type="ColorRect" parent="StaticLayer" unique_id=416270217]
 unique_name_in_owner = true
