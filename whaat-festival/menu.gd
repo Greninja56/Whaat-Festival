@@ -84,9 +84,9 @@ func _leaderboard() -> String:
 	var lines: Array[String] = []
 	for i in MAX_ENTRIES:
 		if i < data.size() and data[i] is Dictionary:
-			lines.append("%2d.  %-3s  %d" % [i + 1, str(data[i].get("name", "???")).left(3), int(data[i].get("score", 0))])
+			lines.append("%2d.  %-3s  %6d" % [i + 1, str(data[i].get("name", "???")).left(3), int(data[i].get("score", 0))])
 		else:
-			lines.append("%2d.  ---  0" % [i + 1])
+			lines.append("%2d.  ---  %6d" % [i + 1, 0])
 	return "\n".join(lines)
 	
 func _on_dial_confirmed(i: int) -> void:
