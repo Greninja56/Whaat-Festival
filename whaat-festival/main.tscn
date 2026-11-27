@@ -14,7 +14,6 @@
 [ext_resource type="AudioStream" uid="uid://bb5bqdafnw2g2" path="res://All Sounds/EnemyExplode.wav" id="9_kek77"]
 [ext_resource type="AudioStream" uid="uid://bhuuvskiyo101" path="res://All Sounds/OxygenAlarm.wav" id="10_4c57u"]
 [ext_resource type="AudioStream" uid="uid://dcu0glh4tb6nb" path="res://All Sounds/OverheatAlarm.wav" id="11_efxa6"]
-[ext_resource type="Texture2D" uid="uid://ddaevaptyat1m" path="res://mini_ship.png" id="12_a6jrf"]
 [ext_resource type="AudioStream" uid="uid://cqxr73t4ot43n" path="res://All Sounds/PowerDown.wav" id="12_dg77c"]
 [ext_resource type="AudioStream" uid="uid://dk6c0gcil2dpx" path="res://All Sounds/ShieldDown.wav" id="13_ycdy4"]
 [ext_resource type="AudioStream" uid="uid://brpx3d01d6gct" path="res://All Sounds/HangarClosed.wav" id="14_w48qg"]
@@ -185,9 +184,10 @@ unique_name_in_owner = true
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -40.0
-offset_top = 32.0
-offset_bottom = 65.0
+offset_left = -1047.0
+offset_top = 96.0
+offset_right = -1007.0
+offset_bottom = 129.0
 grow_horizontal = 0
 theme_override_font_sizes/font_size = 18
 
@@ -197,8 +197,8 @@ anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -40.0
-offset_top = 58.0
-offset_bottom = 86.0
+offset_top = 32.0
+offset_bottom = 65.0
 grow_horizontal = 0
 theme_override_font_sizes/font_size = 22
 
@@ -254,14 +254,6 @@ offset_bottom = 64.0
 theme_override_styles/fill = SubResource("StyleBoxFlat_1u8w0")
 max_value = 1.0
 show_percentage = false
-
-[node name="ReinforcmentImage" type="TextureRect" parent="HUD" unique_id=1989789256]
-offset_left = 1071.0
-offset_top = 35.0
-offset_right = 1193.0
-offset_bottom = 157.0
-scale = Vector2(0.21, 0.21)
-texture = ExtResource("12_a6jrf")
 
 [node name="MainMenuButton" type="Button" parent="HUD" unique_id=1014529571]
 unique_name_in_owner = true
@@ -394,8 +386,8 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -100.0
-offset_top = -548.0
-offset_bottom = -512.0
+offset_top = -578.0
+offset_bottom = -542.0
 grow_horizontal = 0
 grow_vertical = 0
 focus_mode = 0
@@ -407,7 +399,6 @@ text = "Settings"
 [node name="StaticLayer" type="CanvasLayer" parent="." unique_id=710943915]
 unique_name_in_owner = true
 layer = 2
-visible = false
 
 [node name="StaticRect" type="ColorRect" parent="StaticLayer" unique_id=416270217]
 unique_name_in_owner = true

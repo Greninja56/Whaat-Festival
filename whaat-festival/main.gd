@@ -80,6 +80,20 @@ const NAME_LENGTH := 3
 @export var banner_hold := 1.2
 @export var banner_fade_out := 0.5
 
+const BLUE := Color(0.35, 0.68, 0.95)
+const BLUE_LIGHT := Color(0.65, 0.88, 1.0)
+const NAVY := Color(0.04, 0.10, 0.22)
+
+@export_group("Low Health")
+@export_range(0.05, 1.0) var low_health_threshold := 0.3   # fraction of max lives
+@export var low_pulse_speed := 9.0
+@export var low_color_bright := Color("ff0024ff")
+@export var low_color_dark := Color(0.302, 0.71, 0.0, 1.0)
+@export var low_scale_pulse := 0.06
+
+var lives_fill: StyleBoxFlat
+var lives_fill_normal := Color(0.2, 0.8, 0.2)
+
 @onready var ship: TextureRect = $Ship
 
 var elapsed := 0.0
@@ -169,9 +183,17 @@ func _ready() -> void:
 
 	_connect_ui()
 	_style_end_screen()
+	_style_hud_button(settings_button)
+	_style_hud_button(menu_button, 20)
 	_load_leaderboard()
 	_add_currency(0)
 	_add_score(0)
+	var base := lives_bar.get_theme_stylebox("fill")
+	lives_fill = (base.duplicate() as StyleBoxFlat) if base is StyleBoxFlat else StyleBoxFlat.new()
+	lives_fill_normal = lives_fill.bg_color if base is StyleBoxFlat else lives_fill_normal
+	lives_fill.bg_color = lives_fill_normal
+	lives_bar.add_theme_stylebox_override("fill", lives_fill)
+	lives_bar.pivot_offset = lives_bar.size * 0.5
 
 func _connect_ui() -> void:
 	name_entry.max_length = NAME_LENGTH
@@ -206,6 +228,7 @@ func _process(delta: float) -> void:
 	_update_edge_tint(delta)
 	sonar_bar.value = turret.sonar_progress
 	_update_reload_bars()
+	_update_low_health()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if game_over or entering_name:
@@ -444,7 +467,7 @@ func _lose_lives(amount: int) -> void:
 
 func _add_currency(amount: float) -> void:
 	currency = snappedf(currency + amount, 0.01)   # avoids 0.30000000004 drift
-	currency_label.text = ": %s" % String.num(currency, 2)
+	currency_label.text = "Fighters: %s" % String.num(currency, 2)
 
 func _add_score(amount: int) -> void:
 	score += amount
@@ -479,7 +502,7 @@ func _end_game() -> void:
 	settings_panel.close()
 	settings_button.visible = false
 	Esp.send("STOP")
-
+	lives_bar.scale = Vector2.ONE
 	turret.ui_open = false
 	turret.process_mode = Node.PROCESS_MODE_DISABLED
 	for e in get_tree().get_nodes_in_group("enemies"):
@@ -683,3 +706,41 @@ func _game_over_banner() -> void:
 	await t_out.finished
 
 	layer.queue_free()
+
+func _style_hud_button(b: Button, font_size := 16) -> void:
+	var states := {
+		"normal":  [Color(NAVY.r, NAVY.g, NAVY.b, 0.8), BLUE],
+		"hover":   [Color(0.10, 0.28, 0.55, 0.95), BLUE_LIGHT],
+		"pressed": [Color(0.03, 0.07, 0.15, 0.95), BLUE],
+		"focus":   [Color(0.10, 0.28, 0.55, 0.95), BLUE_LIGHT],
+	}
+	for state in states:
+		var s := StyleBoxFlat.new()
+		s.bg_color = states[state][0]
+		s.border_color = states[state][1]
+		s.set_border_width_all(2)
+		s.set_corner_radius_all(2)
+		s.set_content_margin_all(8)
+		if state == "hover" or state == "focus":
+			s.shadow_color = Color(BLUE.r, BLUE.g, BLUE.b, 0.5)
+			s.shadow_size = 8
+		b.add_theme_stylebox_override(state, s)
+	b.add_theme_color_override("font_color", BLUE_LIGHT)
+	b.add_theme_color_override("font_hover_color", Color.WHITE)
+	b.add_theme_color_override("font_pressed_color", BLUE)
+	b.add_theme_font_size_override("font_size", font_size)
+	
+func _update_low_health() -> void:
+	var frac := float(lives) / float(max_lives)
+	if frac > low_health_threshold:
+		lives_fill.bg_color = lives_fill_normal
+		lives_bar.scale = Vector2.ONE
+		return
+
+	# the lower the health, the faster the pulse
+	var urgency := 1.0 - frac / low_health_threshold          # 0..1
+	var speed := low_pulse_speed * (1.0 + urgency)
+	var wave := 0.5 + 0.5 * sin(Time.get_ticks_msec() / 1000.0 * speed)
+
+	lives_fill.bg_color = low_color_dark.lerp(low_color_bright, wave)
+	lives_bar.scale = Vector2.ONE * (1.0 + low_scale_pulse * wave)
