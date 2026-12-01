@@ -8,8 +8,35 @@ extends ColorRect
 @export var line_delay_max := 1.0
 @export var final_char_delay := 0.07
 @export var blink_interval := 0.4
+var proceed := false
 
 const FINAL_LINE := "CRUISER TURRET ONLINE"
+
+@export var guide_hold := 6.0            # seconds to read the guide before the game starts
+@export var guide_char_delay := 0.012    # typing speed for the guide
+
+const GUIDE_TITLE := "=== OPERATOR BRIEFING ==="
+
+var guide_lines: PackedStringArray = [
+	"> COMPUTER OPERATOR:",
+	"  Tell your turret operator where to shoot.",
+	"",
+	"> CLOAKED ENEMIES:",
+	"  They play a distinct *brtrt* sound.",
+	"  Your turret operator can reveal them with sonar.",
+	"",
+	"> SHIELDED ENEMIES:",
+	"  Swap the barrels on the turret to switch between ammos.",
+	"  Normal ammo is effective against ships.",
+	"  Electric ammo is effective against shields.",
+	"",
+	"> SHIP PROBLEMS:",
+	"  Problems appear as flashing lights to both players.",
+	"  Ask your turret operator how to fix them with the labeled sensors.",
+	"",
+	"> REINFORCEMENTS:",
+	"  Press the labeled button to deploy mini fighters to help you out.",
+]
 
 var boot_lines: PackedStringArray = [
 	"BIOS v2.4.1 .......................... OK",
@@ -26,7 +53,7 @@ var boot_lines: PackedStringArray = [
 	"CALIBRATING GYROSCOPE ................ OK",
 	"LINKING SONAR ARRAY .................. OK",
 	"LOADING AMMO: STANDARD ............... OK",
-	"LOADING AMMO: HEAVY .................. OK",
+	"LOADING AMMO: ELECTRIC ............... OK",
 	"ARMING FIGHTER BAYS .................. OK",
 	"SHIELD GENERATOR ONLINE .............. OK",
 	"ENGINES RUNNING AT FULL CAPACITY ..... OK",
@@ -36,6 +63,8 @@ var boot_lines: PackedStringArray = [
 	"PREPARING JUMP TO LIGHTSPEED",
 	"",
 ]
+
+
 
 var label: Label
 var skipped := false
@@ -61,10 +90,16 @@ func _ready() -> void:
 	label.clip_text = true
 	add_child(label)
 
+var waiting_for_key := false
+
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		skipped = true
 		get_viewport().set_input_as_handled()
+	elif waiting_for_key and event.is_pressed() and not event.is_echo():
+		if event is InputEventKey or event is InputEventMouseButton:
+			proceed = true
+			get_viewport().set_input_as_handled()
 
 func run() -> void:
 	var body := ""
@@ -90,8 +125,46 @@ func run() -> void:
 		on = not on
 		await _wait(blink_interval)
 		t += blink_interval
+		
+	if skipped:
+		return
+
+	# Clear the screen, then show the briefing
+	label.text = "_"
+	await _wait(0.5)
+
+	var shown := await _type_block("", GUIDE_TITLE + "\n\n")
+	for line in guide_lines:
+		if skipped:
+			return
+		shown = await _type_block(shown, line + "\n")
+		await _wait(0.12)   # short pause between sections
+
+	# Blinking cursor while the player reads
+	shown += "\n"
+	shown = await _type_block(shown, "PRESS ANY KEY TO CONTINUE")
+
+	waiting_for_key = true
+	var on2 := true
+	while not proceed and not skipped:
+		label.text = shown + ("_" if on2 else " ")
+		on2 = not on2
+		await _wait(blink_interval)
+	waiting_for_key = false
 
 func _wait(seconds: float) -> void:
 	if skipped:
 		return
 	await get_tree().create_timer(seconds).timeout
+	
+# Types text one character at a time after `prefix`. Returns the final text.
+func _type_block(prefix: String, block: String) -> String:
+	var shown := prefix
+	for ch in block:
+		if skipped:
+			return shown
+		shown += ch
+		label.text = shown + "_"
+		if ch != " " and ch != "\n":
+			await _wait(guide_char_delay)
+	return shown
