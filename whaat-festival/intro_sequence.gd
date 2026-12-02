@@ -19,13 +19,13 @@ const GUIDE_TITLE := "=== OPERATOR BRIEFING ==="
 
 var guide_lines: PackedStringArray = [
 	"> COMPUTER OPERATOR:",
-	"  Tell your turret operator where to shoot.",
+	"  Verbally nstruct your turret operator where to shoot.",
 	"",
 	"> CLOAKED ENEMIES:",
-	"  They play a distinct *brtrt* sound.",
+	"  They play a distinct *brtrt* sound when they spawn.",
 	"  Your turret operator can reveal them with sonar.",
 	"",
-	"> SHIELDED ENEMIES:",
+	"> AMMO SWITCHING:",
 	"  Swap the barrels on the turret to switch between ammos.",
 	"  Normal ammo is effective against ships.",
 	"  Electric ammo is effective against shields.",
