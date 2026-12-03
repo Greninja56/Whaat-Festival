@@ -61,12 +61,11 @@ const NAME_LENGTH := 3
 
 @export_group("Screen Effects")
 @export var shake_max_offset := 14.0
-@export var shake_decay := 2.5         
-@export var tint_cycle_time := 1.2
-@export var tint_max_alpha := 0.3
-@export var tint_edge_min := 0.015
-@export var tint_edge_max := 0.050
-@export var tint_pulse := true
+@export var shake_decay := 2.5       
+
+var status_layer: CanvasLayer
+var status_dot_style: StyleBoxFlat
+var status_label: Label
 
 @export_group("Game Over")
 @export var death_blasts := 70
@@ -115,12 +114,6 @@ var shield_active := false
 var power_active := false
 var hangar_disabled := false
 
-var tint_mat: ShaderMaterial
-var tint_index := 0
-var tint_timer := 0.0
-var tint_strength := 0.0
-var tint_color := Color.WHITE
-
 @onready var turret: Turret = %Turret
 @onready var camera: Camera2D = %ScreenShake
 @onready var bg: TextureRect = %Background
@@ -134,7 +127,6 @@ var tint_color := Color.WHITE
 @onready var score_label: Label = %ScoreLabel
 @onready var sonar_bar: ProgressBar = %SonarBar
 @onready var reload_bars: Array[ProgressBar] = [%ReloadNormal, %ReloadHeavy]
-@onready var edge_tint: ColorRect = %EdgeTint
 
 @onready var game_over_label: Label = %GameOver
 @onready var leaderboard_label: Label = %Leaderboard
@@ -170,9 +162,8 @@ func _ready() -> void:
 	name_entry.visible = false
 	menu_button.visible = false
 	static_rect.visible = false
+	_build_status_box()
 
-	tint_mat = edge_tint.material as ShaderMaterial
-	tint_mat.set_shader_parameter("strength", 0.0)
 	sonar_bar.max_value = turret.sonar_full_recharge_time
 	sonar_bar.show_percentage = false
 
@@ -225,7 +216,7 @@ func _process(delta: float) -> void:
 
 	_process_problem_inputs()
 	_process_oxygen_leak(delta)
-	_update_edge_tint(delta)
+	_update_status_box()
 	sonar_bar.value = turret.sonar_progress
 	_update_reload_bars()
 	_update_low_health()
@@ -312,53 +303,6 @@ func _set_power_failure(on: bool) -> void:
 func _set_hangar_failure(on: bool) -> void:
 	hangar_disabled = on
 	currency_label.modulate = Color(1.0, 0.9, 0.2) if on else Color.WHITE
-
-func _active_problem_colors() -> Array[Color]:
-	var c: Array[Color] = []
-	if turret.overheated:
-		c.append(Color(1.0, 0.2, 0.2))    # gun overheating: red
-	if power_active:
-		c.append(Color(0.45, 0.7, 1.0))   # power failure: blue
-	if oxygen_active:
-		c.append(Color(0.2, 1.0, 0.35))   # oxygen leak: green
-	if hangar_disabled:
-		c.append(Color(1.0, 0.9, 0.2))    # hangar offline: yellow
-	if shield_active:
-		c.append(Color.WHITE)             # shield failure: white
-	return c
-
-func _update_edge_tint(delta: float) -> void:
-	var colors := _active_problem_colors()
-	var target := 0.0
-
-	if colors.size() > 0:
-		target = tint_max_alpha
-		tint_index = tint_index % colors.size()
-
-		if colors.size() > 1:
-			tint_timer -= delta
-			if tint_timer <= 0.0:
-				tint_timer = tint_cycle_time
-				tint_index = (tint_index + 1) % colors.size()
-
-		if tint_strength < 0.01:
-			tint_color = colors[tint_index]
-		else:
-			tint_color = tint_color.lerp(colors[tint_index], 1.0 - exp(-8.0 * delta))
-	else:
-		tint_index = 0
-		tint_timer = 0.0
-
-	tint_strength = move_toward(tint_strength, target, delta * 2.0)
-
-	var edge := tint_edge_max
-	if tint_pulse:
-		var wave := 0.5 + 0.5 * sin(elapsed * 6.0)   # 0..1
-		edge = lerpf(tint_edge_min, tint_edge_max, wave)
-
-	tint_mat.set_shader_parameter("tint", tint_color)
-	tint_mat.set_shader_parameter("strength", tint_strength)
-	tint_mat.set_shader_parameter("edge_size", edge)
 
 func _on_spawn_timer_timeout() -> void:
 	_spawn_enemy()
@@ -498,8 +442,8 @@ func _end_game() -> void:
 	music.stop()
 	game_over_sound.play()
 	spawn_timer.stop()
-	edge_tint.visible = false
 	settings_panel.close()
+	status_layer.visible = false
 	settings_button.visible = false
 	Esp.send("STOP")
 	lives_bar.scale = Vector2.ONE
@@ -744,3 +688,55 @@ func _update_low_health() -> void:
 
 	lives_fill.bg_color = low_color_dark.lerp(low_color_bright, wave)
 	lives_bar.scale = Vector2.ONE * (1.0 + low_scale_pulse * wave)
+	
+func _build_status_box() -> void:
+	status_layer = CanvasLayer.new()
+	status_layer.layer = 5
+	add_child(status_layer)
+
+	var panel := PanelContainer.new()
+	var box := StyleBoxFlat.new()
+	box.bg_color = Color(NAVY.r, NAVY.g, NAVY.b, 0.85)
+	box.border_color = BLUE
+	box.set_border_width_all(2)
+	box.set_corner_radius_all(2)
+	box.set_content_margin_all(10)
+	panel.add_theme_stylebox_override("panel", box)
+	status_layer.add_child(panel)
+
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	panel.add_child(row)
+
+	var dot := Panel.new()
+	dot.custom_minimum_size = Vector2(16, 16)
+	dot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	status_dot_style = StyleBoxFlat.new()
+	status_dot_style.set_corner_radius_all(8)
+	dot.add_theme_stylebox_override("panel", status_dot_style)
+	row.add_child(dot)
+
+	status_label = Label.new()
+	status_label.custom_minimum_size.x = 280     # fixed width so the box doesn't jump
+	status_label.add_theme_font_size_override("font_size", 18)
+	row.add_child(status_label)
+
+	# top center; change the preset or the 12 to move it
+	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP, Control.PRESET_MODE_MINSIZE, 12)
+	panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+
+
+func _has_problem() -> bool:
+	return oxygen_active or power_active or shield_active or hangar_disabled or turret.overheated
+
+
+func _update_status_box() -> void:
+	if _has_problem():
+		var wave := 0.5 + 0.5 * sin(Time.get_ticks_msec() / 1000.0 * 8.0)
+		status_dot_style.bg_color = Color(0.4, 0.0, 0.0).lerp(Color(1.0, 0.1, 0.1), wave)
+		status_label.text = "CRUISER STATUS: CHECK LIGHTS"
+		status_label.add_theme_color_override("font_color", Color(1.0, 0.45, 0.45))
+	else:
+		status_dot_style.bg_color = Color(0.2, 0.9, 0.3)
+		status_label.text = "CRUISER STATUS: STABLE"
+		status_label.add_theme_color_override("font_color", BLUE_LIGHT)

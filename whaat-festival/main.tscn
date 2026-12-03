@@ -22,7 +22,6 @@
 [ext_resource type="AudioStream" uid="uid://b0wk1lmf6it2n" path="res://All Sounds/PlayerDamage.mp3" id="17_yaehf"]
 [ext_resource type="AudioStream" uid="uid://i6t51dtbggn0" path="res://All Sounds/Fixed.wav" id="18_074og"]
 [ext_resource type="AudioStream" uid="uid://1qe0dwb7rdj" path="res://All Sounds/BackgroundGame.mp3" id="20_82xsv"]
-[ext_resource type="Shader" uid="uid://cfgpfrgudm2w1" path="res://main.gdshader" id="21_getpj"]
 [ext_resource type="Shader" uid="uid://cp3f5c4l6ghcx" path="res://static.gdshader" id="25_0odxb"]
 [ext_resource type="PackedScene" uid="uid://bsinpsqt2rcq4" path="res://settings_panel.tscn" id="25_lswn8"]
 [ext_resource type="AudioStream" uid="uid://85awgsvyqn7o" path="res://Voicelines/voice-recorder-2026-11-07--15-49-05.mp3" id="27_4lmeg"]
@@ -61,12 +60,6 @@ bg_color = Color(0.52156866, 0.6745098, 0.24313726, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r5n0m"]
 bg_color = Color(0.039215688, 0.33333334, 0.49803922, 1)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_pa267"]
-shader = ExtResource("21_getpj")
-shader_parameter/tint = Color(1, 0, 0, 1)
-shader_parameter/strength = 0.0
-shader_parameter/edge_size = 0.3
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vpvrv"]
 bg_color = Color(0.52156866, 0.6745098, 0.24313726, 1)
@@ -342,18 +335,6 @@ stream = ExtResource("20_82xsv")
 volume_db = -4.86
 autoplay = true
 bus = &"Music"
-
-[node name="Tints" type="CanvasLayer" parent="." unique_id=501739394]
-
-[node name="EdgeTint" type="ColorRect" parent="Tints" unique_id=1681451729]
-unique_name_in_owner = true
-material = SubResource("ShaderMaterial_pa267")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
 
 [node name="ScreenShake" type="Camera2D" parent="." unique_id=429176800]
 unique_name_in_owner = true
