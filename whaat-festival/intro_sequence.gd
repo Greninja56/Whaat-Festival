@@ -19,7 +19,7 @@ const GUIDE_TITLE := "=== OPERATOR BRIEFING ==="
 
 var guide_lines: PackedStringArray = [
 	"> COMPUTER OPERATOR:",
-	"  Verbally nstruct your turret operator where to shoot.",
+	"  Verbally instruct your turret operator where to shoot.",
 	"",
 	"> CLOAKED ENEMIES:",
 	"  They play a distinct *brtrt* sound when they spawn.",
