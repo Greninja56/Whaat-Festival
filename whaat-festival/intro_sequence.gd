@@ -19,7 +19,9 @@ const GUIDE_TITLE := "=== OPERATOR BRIEFING ==="
 
 var guide_lines: PackedStringArray = [
 	"> COMPUTER OPERATOR:",
-	"  Verbally instruct your turret operator where to shoot.",
+	"  Verbally instruct your turret operator the following.",
+	"  The right turret button fires sonar. The left turret button shoots bullets.",
+	"  You must direct them where to shoot.",
 	"",
 	"> CLOAKED ENEMIES:",
 	"  They play a distinct *brtrt* sound when they spawn.",
@@ -27,8 +29,7 @@ var guide_lines: PackedStringArray = [
 	"",
 	"> AMMO SWITCHING:",
 	"  Swap the barrels on the turret to switch between ammos.",
-	"  Normal ammo is effective against ships.",
-	"  Electric ammo is effective against shields.",
+	"  Normal ammo is effective against ships. Electric ammo is effective against shields.",
 	"",
 	"> SHIP PROBLEMS:",
 	"  Check the status label at the top.",
@@ -96,8 +97,8 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		skipped = true
 		get_viewport().set_input_as_handled()
-	elif waiting_for_key and event.is_pressed() and not event.is_echo():
-		if event is InputEventKey or event is InputEventMouseButton:
+	elif waiting_for_key and event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_ENTER or event.keycode == KEY_KP_ENTER:
 			proceed = true
 			get_viewport().set_input_as_handled()
 
@@ -142,7 +143,7 @@ func run() -> void:
 
 	# Blinking cursor while the player reads
 	shown += "\n"
-	shown = await _type_block(shown, "PRESS ANY KEY TO CONTINUE")
+	shown = await _type_block(shown, "PRESS ENTER TO CONTINUE")
 
 	waiting_for_key = true
 	var on2 := true
